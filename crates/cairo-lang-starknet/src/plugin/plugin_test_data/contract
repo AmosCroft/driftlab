@@ -24,7 +24,7 @@ mod TestContract {
     fn set_something(ref arg: felt252, num: felt252) {}
 
     #[l1_handler]
-    fn l1_handler_func(arg: felt252, num: felt252) {}
+    fn l1_handler_func(from_address: felt252, arg: felt252, num: felt252) {}
 
     #[event]
     fn awesome_event(x: felt252, data: Array::<felt252>) {}
@@ -60,7 +60,7 @@ mod TestContract {
     fn set_something(ref arg: felt252, num: felt252) {}
 
     #[l1_handler]
-    fn l1_handler_func(arg: felt252, num: felt252) {}
+    fn l1_handler_func(from_address: felt252, arg: felt252, num: felt252) {}
 
 
     #[external]
@@ -102,7 +102,7 @@ mod TestContract {
         #[external]
         fn set_something(ref arg: felt252, num: felt252);
         #[l1_handler]
-        fn l1_handler_func(arg: felt252, num: felt252);
+        fn l1_handler_func(from_address: felt252, arg: felt252, num: felt252);
         #[external]
         fn test_serde(contract_address: ContractAddress, class_hash: ClassHash, storage_address: StorageAddress);
         
@@ -320,6 +320,16 @@ mod TestContract {
                 },
             }
             
+            let __arg_from_address =
+                match serde::Serde::<felt252>::deserialize(ref data) {
+                    Option::Some(x) => x,
+                    Option::None(()) => {
+                        let mut err_data = array::array_new();
+                        array::array_append(ref err_data, 'Input too short for arguments');
+                        panic(err_data)
+                    },
+                };
+
             let __arg_arg =
                 match serde::Serde::<felt252>::deserialize(ref data) {
                     Option::Some(x) => x,
@@ -356,7 +366,7 @@ mod TestContract {
                     panic(err_data)
                 },
             }
-            super::l1_handler_func(__arg_arg, __arg_num);
+            super::l1_handler_func(__arg_from_address, __arg_arg, __arg_num);
             let mut arr = array::array_new();
             // References.
             // Result.
