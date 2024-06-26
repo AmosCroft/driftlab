@@ -70,7 +70,7 @@
     "0x4e6f7420616c6c20696e707574732068617665206265656e2066696c6c6564",
     "0x10",
     "0x45787065637465642073756363657373",
-    "0x5539364c696d62734c5447756172616e746565",
+    "0x5539364c696d62734c7447756172616e746565",
     "0x800000000000000100000000000000000000000000000001",
     "0x3",
     "0x4",
@@ -1389,19 +1389,19 @@
       ],
       [
         39,
-        "U96LimbsLTGuarantee<1>"
+        "U96LimbsLtGuarantee<1>"
       ],
       [
         40,
-        "U96LimbsLTGuarantee<2>"
+        "U96LimbsLtGuarantee<2>"
       ],
       [
         41,
-        "U96LimbsLTGuarantee<3>"
+        "U96LimbsLtGuarantee<3>"
       ],
       [
         42,
-        "U96LimbsLTGuarantee<4>"
+        "U96LimbsLtGuarantee<4>"
       ],
       [
         43,
